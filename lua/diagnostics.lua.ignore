@@ -1,0 +1,13 @@
+-- Diagnostic display: auto-float on CursorHold, plus an on-demand keymap.
+-- Shares responsibility with nvim-lint (lua/plugins/lint.lua), which decides
+-- *what* gets flagged; this file only controls how diagnostics are shown.
+vim.api.nvim_create_autocmd("CursorHold", {
+	group = vim.api.nvim_create_augroup("diagnostics-float", { clear = true }),
+	callback = function()
+		vim.diagnostic.open_float(nil, { focusable = false, source = "if_many" })
+	end,
+})
+
+vim.keymap.set("n", "<leader>e", function()
+	vim.diagnostic.open_float(nil, { focusable = false })
+end, { desc = "Show Error at Cursor" })

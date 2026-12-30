@@ -8,5 +8,6 @@ vim.g.mapleader = " "
 vim.cmd("set hidden")
 vim.opt.swapfile = false
 map("n", "<leader>q", ":q!<CR>")
+map("n", "<leader>w", ":w!<CR>")
 vim.opt.list = true
 vim.opt.listchars:append({ tab = "│ " })

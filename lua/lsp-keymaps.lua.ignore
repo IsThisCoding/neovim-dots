@@ -1,0 +1,12 @@
+-- General LSP keymaps, attached only when a language server actually
+-- attaches to the buffer (rather than set globally regardless of LSP state).
+--
+-- Code actions, references, definitions, and symbol search are handled by
+-- fzf-lua instead (see lua/plugins/pickers.lua): <leader>ca, <leader>fr,
+-- <leader>gd, <leader>fs, <leader>fps.
+vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("lsp-keymaps", { clear = true }),
+	callback = function(event)
+		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = event.buf, desc = "hover def" })
+	end,
+})

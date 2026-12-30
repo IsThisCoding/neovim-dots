@@ -12,12 +12,7 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "<filetype>" },
-	callback = function()
-		vim.notify("auto starting treesitter")
-		vim.treesitter.start()
-	end,
-})
 require("vim-options")
 require("lazy").setup("plugins")
+-- require("lsp-keymaps")
+-- require("diagnostics")

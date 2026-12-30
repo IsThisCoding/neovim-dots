@@ -8,7 +8,7 @@ return {
 		conform.setup({
 			format_on_save = {
 				-- These options will be passed to conform.format()
-				timeout_ms = 500,
+				timeout_ms = 1500,
 				lsp_format = "fallback",
 			},
 
@@ -21,7 +21,7 @@ return {
 				java = { "google-java-format" },
 				html = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
 				css = { "prettierd", "prettier" },
-				bash = { "beautysh" },
+				-- bash = { "beautysh" },
 				jsonc = { "prettierd", "prettier", stop_after_first = true },
 				c = { "clang-format" },
 				qml = { "prettierd", "prettier", stop_after_first = true },
@@ -29,6 +29,12 @@ return {
 				verilog = { "verible" },
 				ocaml = { "ocamlformat" },
 				rust = {},
+				racket = { "raco_fmt" },
+				c3 = { "c3_fmt" },
+			},
+			formatters = {
+				raco_fmt = { command = "raco", args = { "fmt" }, stdin = true, timeout_ms = 5000 },
+				c3_fmt = { command = "c3fmt", args = { "--stdin" }, stdin = true },
 			},
 		})
 
@@ -36,7 +42,7 @@ return {
 			conform.format({
 				lsp_fallback = true,
 				async = false,
-				timeout_ms = 500,
+				timeout_ms = 5000,
 			})
 		end, { desc = "Format file or (v) selection" })
 	end,

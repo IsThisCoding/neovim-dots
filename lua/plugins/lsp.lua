@@ -1,13 +1,13 @@
 return {
-	{
-		"nvim-java/nvim-java",
-		config = function()
-			require("java").setup()
-			map("n", "<leader>jta", "<cmd>JavaTestRunCurrentClass<cr>", { desc = "java test all class tests" })
-			map("n", "<leader>jta", "<cmd>JavaTestRunCurrentMethod<cr>", { desc = "java test current method" })
-			vim.lsp.config.jdtls.setup({})
-		end,
-	},
+	-- {
+	-- 	"nvim-java/nvim-java",
+	-- 	config = function()
+	-- 		require("java").setup()
+	-- 		map("n", "<leader>jta", "<cmd>JavaTestRunCurrentClass<cr>", { desc = "java test all class tests" })
+	-- 		map("n", "<leader>jta", "<cmd>JavaTestRunCurrentMethod<cr>", { desc = "java test current method" })
+	-- 		vim.lsp.config.jdtls.setup({})
+	-- 	end,
+	-- },
 	-- {
 	-- 	"mfussenegger/nvim-jdtls",
 	-- },
@@ -92,6 +92,13 @@ return {
 				},
 			}
 			vim.lsp.enable("vue_ls")
+			vim.lsp.config("racket_langserver", {
+				cmd = { "racket", "-l", "racket-langserver" },
+				filetypes = { "racket" },
+				root_markers = { "info.rkt", ".git" },
+				capabilities = require("blink.cmp").get_lsp_capabilities(),
+			})
+			vim.lsp.enable("racket_langserver")
 
 			-- Custom key mappings for LSP
 			vim.keymap.set("n", "K", vim.lsp.buf.hover, { desc = "hover def" })

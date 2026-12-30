@@ -1,40 +1,28 @@
 return {
 	{
-		"nvim-telescope/telescope-ui-select.nvim",
-	},
-	{
-		"nvim-telescope/telescope.nvim",
-		tag = "0.1.5",
-		dependencies = { "nvim-lua/plenary.nvim" },
-		opts = {
-			file_ignore_patterns = { "^./.git" },
-		},
-		config = function()
-			require("telescope").setup({
-				pickers = {
-					find_files = {
-						hidden = true,
-					},
-				},
-				extensions = {
-					["ui-select"] = {
-						require("telescope.themes").get_dropdown({}),
-					},
-				},
-			})
-			local builtin = require("telescope.builtin")
-			-- vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "find files" })
-			vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "live grep" })
-			vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "find buffers" })
-			vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "plugins help" })
-			vim.keymap.set("n", "<leader>fr", builtin.lsp_references, { desc = "find references" })
-			vim.keymap.set("n", "<leader>fs", builtin.lsp_document_symbols, { desc = "find document symbols" })
-			vim.keymap.set("n", "<leader>fps", builtin.lsp_dynamic_workspace_symbols, { desc = "find project symbols" })
-			vim.keymap.set("n", "<leader>gd", builtin.lsp_definitions, { desc = "go to symbol defenition" })
-			vim.keymap.set("n", "<leader>cs", builtin.colorscheme, { desc = "change colorscheme" })
-			vim.keymap.set("n", "<leader>fe", builtin.diagnostics, { desc = "find errors" })
+		"ibhagwan/fzf-lua",
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		opts = {},
+		config = function(_, opts)
+			local fzf = require("fzf-lua")
+			fzf.setup(opts)
 
-			require("telescope").load_extension("ui-select")
+			-- Make fzf-lua the vim.ui.select provider (covers LSP code actions
+			-- and anything else that calls vim.ui.select), replacing snipe's
+			-- old override.
+			fzf.register_ui_select()
+
+			vim.keymap.set("n", "<leader>fg", fzf.live_grep, { desc = "live grep" })
+			vim.keymap.set("n", "<leader>fb", fzf.buffers, { desc = "find buffers" })
+			vim.keymap.set("n", "<leader>fh", fzf.help_tags, { desc = "plugins help" })
+			vim.keymap.set("n", "<leader>fr", fzf.lsp_references, { desc = "find references" })
+			vim.keymap.set("n", "<leader>fs", fzf.lsp_document_symbols, { desc = "find document symbols" })
+			vim.keymap.set("n", "<leader>fps", fzf.lsp_live_workspace_symbols, { desc = "find project symbols" })
+			vim.keymap.set("n", "<leader>gd", fzf.lsp_definitions, { desc = "go to symbol definition" })
+			vim.keymap.set("n", "<leader>cs", fzf.colorschemes, { desc = "change colorscheme" })
+			vim.keymap.set("n", "<leader>fe", fzf.diagnostics_document, { desc = "find errors" })
+			vim.keymap.set("n", "<leader>fm", fzf.manpages, { desc = "find manpages" })
+			vim.keymap.set({ "n", "v" }, "<leader>ca", fzf.lsp_code_actions, { desc = "code actions" })
 		end,
 	},
 	{
