@@ -17,7 +17,6 @@ return {
 			"clangd",
 			"emmet-language-server",
 			"gopls",
-			"jdtls",
 			"json-lsp",
 			"lua-language-server",
 			"marksman",

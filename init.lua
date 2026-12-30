@@ -1,5 +1,4 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-map = vim.keymap.set
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
@@ -13,6 +12,7 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require("vim-options")
-require("lazy").setup("plugins")
--- require("lsp-keymaps")
--- require("diagnostics")
+require("lazy").setup("plugins", {
+	install = { colorscheme = { "vague" } },
+	change_detection = { notify = false },
+})

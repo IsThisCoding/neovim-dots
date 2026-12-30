@@ -18,7 +18,6 @@ return {
 				javascript = { "biome", "prettierd", "prettier", stop_after_first = true },
 				json = { "prettierd", "prettier" },
 				typescript = { "biome", "prettierd", "prettier", stop_after_first = true },
-				java = { "google-java-format" },
 				html = { "oxfmt", "prettierd", "prettier", stop_after_first = true },
 				css = { "prettierd", "prettier" },
 				-- bash = { "beautysh" },
@@ -28,7 +27,6 @@ return {
 				typst = { "typstyle", "prettytypst", stop_after_first = true },
 				verilog = { "verible" },
 				ocaml = { "ocamlformat" },
-				rust = {},
 				racket = { "raco_fmt" },
 				c3 = { "c3_fmt" },
 			},
@@ -40,7 +38,7 @@ return {
 
 		vim.keymap.set({ "n", "v" }, "<leader>gf", function()
 			conform.format({
-				lsp_fallback = true,
+				lsp_format = "fallback",
 				async = false,
 				timeout_ms = 5000,
 			})

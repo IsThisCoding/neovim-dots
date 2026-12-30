@@ -1,35 +1,20 @@
+-- Keys only exist in typst buffers, so <leader>t* doesn't clash with the terminal maps.
+local function tp(fn)
+	return function()
+		require("typst-preview")[fn]()
+	end
+end
+
 return {
 	"al-kot/typst-preview.nvim",
-	opts = {
-		-- your config here
+	opts = {},
+	keys = {
+		{ "<leader>ts", tp("start"), ft = "typst", desc = "Start Typst preview" },
+		{ "<leader>tq", tp("stop"), ft = "typst", desc = "Stop Typst preview" },
+		{ "<leader>tn", tp("next_page"), ft = "typst", desc = "Next page" },
+		{ "<leader>tp", tp("prev_page"), ft = "typst", desc = "Previous page" },
+		{ "<leader>tr", tp("refresh"), ft = "typst", desc = "Refresh preview" },
+		{ "<leader>tgg", tp("first_page"), ft = "typst", desc = "First page" },
+		{ "<leader>tG", tp("last_page"), ft = "typst", desc = "Last page" },
 	},
-	config = function()
-		vim.keymap.set("n", "<leader>ts", function()
-			require("typst-preview").start()
-		end, { desc = "Start Typst preview" })
-
-		vim.keymap.set("n", "<leader>tq", function()
-			require("typst-preview").stop()
-		end, { desc = "Stop Typst preview" })
-
-		vim.keymap.set("n", "<leader>tn", function()
-			require("typst-preview").next_page()
-		end, { desc = "Next page" })
-
-		vim.keymap.set("n", "<leader>tp", function()
-			require("typst-preview").prev_page()
-		end, { desc = "Previous page" })
-
-		vim.keymap.set("n", "<leader>tr", function()
-			require("typst-preview").refresh()
-		end, { desc = "Refresh preview" })
-
-		vim.keymap.set("n", "<leader>tgg", function()
-			require("typst-preview").first_page()
-		end, { desc = "First page" })
-
-		vim.keymap.set("n", "<leader>tG", function()
-			require("typst-preview").last_page()
-		end, { desc = "Last page" })
-	end,
 }

@@ -1,2 +1,2 @@
-vim.cmd("set wrap")
-vim.cmd("set linebreak")
+vim.opt_local.wrap = true
+vim.opt_local.linebreak = true

@@ -1,5 +1,5 @@
 return {
-	"echasnovski/mini.nvim",
+	"nvim-mini/mini.nvim",
 	version = false,
 	config = function()
 		require("mini.ai").setup()
@@ -15,7 +15,6 @@ return {
 		require("mini.basics").setup()
 		require("mini.surround").setup()
 		require("mini.operators").setup()
-		require("mini.basics").setup()
 		require("mini.files").setup()
 		require("mini.comment").setup()
 		require("mini.pairs").setup()
@@ -69,9 +68,7 @@ return {
 		require("mini.starter").setup()
 
 		vim.keymap.set("n", "<leader>-", function()
-			if MiniFiles.close() then
-				MiniFiles.close()
-			else
+			if not MiniFiles.close() then
 				MiniFiles.open()
 			end
 		end, { desc = "Open file explorer" })

@@ -1,13 +1,16 @@
-vim.cmd("set expandtab")
-vim.cmd("set tabstop=2")
-vim.cmd("set softtabstop=2")
-vim.cmd("set shiftwidth=2")
-vim.cmd("set number")
-vim.cmd("set relativenumber")
 vim.g.mapleader = " "
-vim.cmd("set hidden")
+
+vim.opt.expandtab = true
+vim.opt.tabstop = 2
+vim.opt.softtabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.number = true
+vim.opt.relativenumber = true
 vim.opt.swapfile = false
-map("n", "<leader>q", ":q!<CR>")
-map("n", "<leader>w", ":w!<CR>")
+vim.opt.scrolloff = 8
+vim.opt.updatetime = 250 -- how long the cursor rests before the diagnostic float appears
 vim.opt.list = true
 vim.opt.listchars:append({ tab = "│ " })
+
+vim.keymap.set("n", "<leader>q", ":q!<CR>")
+vim.keymap.set("n", "<leader>w", ":w!<CR>")

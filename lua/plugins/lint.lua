@@ -1,35 +1,48 @@
+-- Linters for what the LSPs don't already cover.
+-- Python is left out on purpose: the ruff LSP already reports those.
+local eslint_configs = {
+	"eslint.config.js",
+	"eslint.config.mjs",
+	"eslint.config.cjs",
+	"eslint.config.ts",
+	".eslintrc",
+	".eslintrc.js",
+	".eslintrc.cjs",
+	".eslintrc.json",
+	".eslintrc.yml",
+	".eslintrc.yaml",
+}
+
 return {
 	"mfussenegger/nvim-lint",
-	dependencies = {
-		"rshkarin/mason-nvim-lint",
-		"williamboman/mason.nvim",
-	},
-	event = {
-		"BufReadPre",
-		"BufNewFile",
-	},
+	event = { "BufReadPre", "BufNewFile" },
 	config = function()
 		local lint = require("lint")
 		lint.linters_by_ft = {
-			-- javascript = { "biome" },
-			-- typescript = { "biome" },
-			python = { "ruff" },
 			c = { "cpplint" },
 			cpp = { "cpplint" },
 			html = { "htmlhint" },
+			go = { "golangcilint" },
+			markdown = { "markdownlint-cli2" },
+			cmake = { "cmakelint" },
 		}
 
-		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
+		local function try_lint()
+			lint.try_lint()
+			-- eslint errors out without a config, so only run it in projects that have one
+			local ft = vim.bo.filetype
+			if ft:match("^javascript") or ft:match("^typescript") or ft == "vue" or ft == "svelte" then
+				if vim.fs.root(0, eslint_configs) then
+					lint.try_lint("eslint_d")
+				end
+			end
+		end
 
 		vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
-			group = lint_augroup,
-			callback = function()
-				lint.try_lint()
-			end,
+			group = vim.api.nvim_create_augroup("lint", { clear = true }),
+			callback = try_lint,
 		})
 
-		vim.keymap.set("n", "<leader>ll", function()
-			lint.try_lint()
-		end, { desc = "Trigger linting for current file" })
+		vim.keymap.set("n", "<leader>ll", try_lint, { desc = "Trigger linting for current file" })
 	end,
 }
